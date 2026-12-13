@@ -255,7 +255,7 @@ static void fgx_init(void)                             /* before audio_init */
     fgx_box.store_info = fgx_info;
     fgx_box.sysex_out = fgx_sysex_out;
     fgx_box.usr_io = flash_ok ? &fgx_usr_io : 0;
-    fgx_box.version = "FNTSMG-1 " FGX_VERSION;
+    fgx_box.version = "BobOS " FGX_VERSION;
     fgx_box.ms = fgx_ms;
     fg_box_init(&fgx_box, fgx_vis, 240, 240, FGX_VIS_HIST, 0x5eed1u ^ fm1_ticks());
     fgx_box.blk_ticks = HALF_FRAMES * FM1_TICKS_PER_US * 1000000u / 44100u;   /* (la polifonía mide el núcleo 1 contra esto) */
