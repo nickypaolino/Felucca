@@ -318,6 +318,10 @@ static void fgx_leds(void)
             fgx_led_half(panel.btn[i]);
     for (i = 0; i < FBX_KEYS; i++)
         fm1_led_key(14u + i, (int)((ky >> i) & 1u));
+    ky = fg_box_keys_half(&fgx_box, ky);                /* GLO TECLAS: las apagadas, tenues */
+    for (i = 0; i < FBX_KEYS; i++)
+        if ((ky >> i) & 1u)
+            fgx_led_half(14u + i);
 }
 
 /* espejo (espejo/index.html): mientras la página lo pida (CC 119 en el canal 16 cada segundo), cada golpe y el
